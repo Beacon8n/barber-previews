@@ -39,7 +39,6 @@ h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.08;text-wrap:balance
 .hero .in{padding:0 18px 34px;margin-top:-46px;display:grid;gap:18px;position:relative}
 .hero h1{font-size:clamp(27px,7.4vw,40px)}
 .hero .sub{color:var(--mut)}
-@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr;max-width:1240px;margin:auto}.photo{height:auto;min-height:680px;position:relative}.photo img{position:absolute;inset:0;object-position:78% 50%}.hero .in{margin:0 0 0 -70px;padding:34px 18px 40px 0;align-content:center}.hero .in>:not(.sign){margin-left:98px}.sign .edge{font-size:150px}}
 
 /* who's in: the shop's own Sunday schedule, live */
 .inlist{background:var(--bk2);border:1px solid var(--line);border-radius:6px;padding:14px}
@@ -114,10 +113,23 @@ input{width:100%;min-height:54px;font:600 19px var(--b);padding:10px 14px;border
 .sign{box-shadow:0 6px 0 #000}
 .photo{height:clamp(170px,46vw,400px)}
 .hero .in{gap:14px}
-.sign .edge{font-size:clamp(76px,24vw,132px)}
+.sign .edge{font-size:clamp(76px,24vw,200px)}
 .hero h1{font-size:clamp(23px,6.3vw,40px)}
 .hero .btn.big{justify-self:stretch;width:auto}
-@media(min-width:900px){.photo{height:auto}.hero .in{gap:20px}.sign .edge{font-size:clamp(150px,16.5vw,212px)}}
+/* seven even slices, lined up with the top and bottom of the letters */
+.sign .edge{background:repeating-linear-gradient(#fff 0 .068em,var(--bk) .068em .0945em) 0 -.034em;-webkit-background-clip:text;background-clip:text}
+.sign .edge::before{top:.18em;height:.52em;background:repeating-linear-gradient(#fff 0 .02em,transparent .02em .0945em)}
+/* phone: the sign over the door stays in frame. desktop: the whole storefront, uncropped */
+.photo img{object-position:50% 0}
+.act{display:grid;gap:14px}
+@media(min-width:900px){
+.hero{grid-template-columns:1.12fr 1fr;grid-template-rows:auto 1fr;gap:0 44px;max-width:1240px;margin:auto;padding:34px 18px 46px}
+.photo{height:auto;aspect-ratio:4/3}
+.hero .in{display:contents}
+.sign{grid-column:1;grid-row:2;align-self:start;margin:-52px 34px 0}
+.sign .edge{font-size:min(13.4vw,178px)}
+.act{grid-column:2;grid-row:1/3;gap:20px;align-content:start}
+}
 .mem .btn{white-space:nowrap;padding-inline:14px}
 .nb,a[href^="tel:"]{white-space:nowrap}
 tr.today td{background:none;color:#fff;border-top:2px solid var(--red);border-bottom:2px solid var(--red)}tr.today td:last-child{padding-right:0}
